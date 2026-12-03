@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-hidden="true">
   <defs>
-    <linearGradient id="flicksyMarkGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#A78BFA"/>
+    <linearGradient id="flicksySquircle" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9F7AEA"/>
       <stop offset="100%" stop-color="#6D28D9"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="32" height="32" rx="8" fill="#0F1018" stroke="url(#flicksyMarkGrad)" stroke-width="1.6"/>
-  <path d="M13 10.5H24.5V13.8H16.6V16.8H22.8V20H16.6V25.5H13V10.5Z" fill="#F6F4EF"/>
-  <circle cx="24" cy="23.5" r="2.2" fill="#A78BFA"/>
+  <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#flicksySquircle)"/>
+  <path d="M20.6 10.6C18.5 10.6 17.5 11.7 17.5 13.7V15.4H21.2V18.4H17.5V26.4H14.1V18.4H11.8V15.4H14.1V13.6C14.1 10.1 16.3 7.8 20.1 7.8C21.3 7.8 22.3 8 23 8.3V11C22.3 10.7 21.5 10.6 20.6 10.6Z" fill="#FFFFFF"/>
 </svg>

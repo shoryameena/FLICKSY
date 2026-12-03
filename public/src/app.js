@@ -53,6 +53,10 @@ function setActiveView(viewName, { focusHeading = false, section = null } = {}) 
     window.history.replaceState({}, '', `#${safeView}${window.location.search}`);
   }
 
+  if (!section) {
+    window.scrollTo(0, 0);
+  }
+
   if (focusHeading) {
     const activeSection = document.getElementById(`view-${safeView}`);
     const heading = activeSection?.querySelector('h1');
@@ -62,8 +66,13 @@ function setActiveView(viewName, { focusHeading = false, section = null } = {}) 
     }
   }
 
-  const label = safeView === 'ai' ? 'AI Studio' : safeView === 'list' ? 'My Watchlist' : safeView;
+  const label = safeView === 'ai' ? 'For your mood' : safeView === 'list' ? 'My List' : safeView;
   announce(`Switched to ${label}.`);
+
+  const siteHeader = document.getElementById('site-header');
+  if (siteHeader) {
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 24 || safeView !== 'discover');
+  }
 }
 
 async function checkServiceCapabilities(aiController) {
@@ -148,8 +157,21 @@ function bootstrap() {
       setActiveView('ai', { focusHeading: true });
       aiController.submitExternalPrompt(prompt);
     },
+    onSearchQuery: (q) => {
+      setActiveView('search');
+      searchController.setQueryAndSearch(q);
+      searchController.focusInput();
+    },
     onLibraryChanged,
   });
+
+  const siteHeader = document.getElementById('site-header');
+  const syncHeaderScroll = () => {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 24 || !document.getElementById('view-discover')?.classList.contains('is-active'));
+  };
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  syncHeaderScroll();
 
   // View navigation triggers
   for (const trigger of document.querySelectorAll('[data-view-target]')) {

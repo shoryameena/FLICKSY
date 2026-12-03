@@ -35,22 +35,24 @@ const CATALOG_TABS = {
   'popular-tv': { shelf: 'popular', media: 'tv', title: 'Popular TV Series' },
 };
 
-export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChanged }) {
+export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onSearchQuery, onLibraryChanged }) {
   // Hero elements
   const heroBackdrop = document.getElementById('hero-backdrop');
   const heroMetaText = document.getElementById('hero-meta-text');
-  const heroTitle = document.getElementById('hero-featured-title');
+  const tonightTitle = document.getElementById('tonight-title');
   const heroOverview = document.getElementById('hero-featured-overview');
   const heroExploreBtn = document.getElementById('hero-explore-btn');
+  const heroExploreMoviesBtn = document.getElementById('hero-explore-movies-btn');
   const heroWatchlistBtn = document.getElementById('hero-watchlist-btn');
   const heroOpenAiBtn = document.getElementById('hero-open-ai-btn');
   const heroDots = document.getElementById('hero-dots');
   const heroPrevBtn = document.getElementById('hero-prev-btn');
   const heroNextBtn = document.getElementById('hero-next-btn');
 
-  // Quick AI mood strip
-  const heroForm = document.getElementById('hero-mood-form');
+  // Centered command search / AI dock
+  const heroCommandForm = document.getElementById('hero-command-form');
   const heroInput = document.getElementById('hero-mood-input');
+  const dockAiBtn = document.getElementById('dock-ai-btn');
 
   // Trending rail
   const trendingRail = document.getElementById('trending-rail');
@@ -89,7 +91,7 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
     const item = heroItems[heroIndex];
     if (!item) return;
     const saved = isItemSaved(item.key, loadLibrary());
-    heroWatchlistBtn.textContent = saved ? 'Saved in Watchlist' : '+ Add to Watchlist';
+    heroWatchlistBtn.textContent = saved ? 'Saved' : '+ Save';
     heroWatchlistBtn.classList.toggle('is-saved', saved);
     heroWatchlistBtn.setAttribute('aria-pressed', String(saved));
   }
@@ -105,15 +107,14 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
     }
 
     const parts = [
-      item.mediaType === 'tv' ? 'TV SERIES' : 'FILM',
-      item.voteAverage !== null ? `★ ${item.voteAverage.toFixed(1)}` : null,
       item.year || null,
-      item.genreNames?.[0] || null,
+      item.genreNames?.[0] || (item.mediaType === 'tv' ? 'TV Series' : 'Movie'),
+      item.voteAverage !== null && item.voteAverage > 0 ? `★ ${item.voteAverage.toFixed(1)}` : null,
     ].filter(Boolean);
 
     heroMetaText.textContent = parts.join('  ·  ');
-    heroTitle.textContent = item.title;
-    heroOverview.textContent = item.overview || 'Explore verified TMDB credits, rating, and overview.';
+    if (tonightTitle) tonightTitle.textContent = item.title;
+    heroOverview.textContent = item.overview || 'Explore verified TMDB credits, rating, and trailer.';
 
     syncHeroWatchlistButton();
 
@@ -132,7 +133,11 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
   }
 
   function setupHero(items) {
-    heroItems = items.filter((it) => it.backdropPath).slice(0, 5);
+    const curated = items
+      .filter((it) => it.backdropPath && (it.voteCount || 0) >= 100 && (it.voteAverage || 0) >= 7.0)
+      .sort((a, b) => (b.voteAverage || 0) - (a.voteAverage || 0));
+    const fallbackWithBackdrop = items.filter((it) => it.backdropPath);
+    heroItems = (curated.length >= 3 ? curated : fallbackWithBackdrop).slice(0, 5);
     if (heroItems.length === 0) heroItems = items.slice(0, 5);
     clearNode(heroDots);
 
@@ -159,12 +164,16 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
     if (item) onOpenDetails(item, evt.currentTarget, imageConfig);
   });
 
+  heroExploreMoviesBtn?.addEventListener('click', () => {
+    document.getElementById('section-trending')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   heroWatchlistBtn.addEventListener('click', () => {
     const item = heroItems[heroIndex];
     if (!item) return;
     const res = toggleSaveItem(item);
     syncHeroWatchlistButton();
-    announce(`${item.title} ${res.saved ? 'added to' : 'removed from'} My Watchlist.`);
+    announce(`${item.title} ${res.saved ? 'added to' : 'removed from'} My List.`);
     onLibraryChanged(res.library);
   });
 
@@ -180,8 +189,15 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
     startHeroAutoplay();
   });
 
-  heroForm.addEventListener('submit', (evt) => {
+  heroCommandForm?.addEventListener('submit', (evt) => {
     evt.preventDefault();
+    const val = heroInput.value.trim();
+    if (typeof onSearchQuery === 'function') {
+      onSearchQuery(val);
+    }
+  });
+
+  dockAiBtn?.addEventListener('click', () => {
     onNavigateToAi(heroInput.value.trim());
   });
 

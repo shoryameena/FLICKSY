@@ -2,25 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Flicksy — A cinematic, AI-powered movie and series discovery studio grounded in TMDB.">
-  <meta name="theme-color" content="#07070b">
-  <title>FLICKSY — Cinematic Movie Discovery &amp; AI Studio</title>
+  <meta name="theme-color" content="#060609">
+  <title>flicksy. — Cinematic Movie Discovery &amp; AI Studio</title>
   <link rel="icon" type="image/svg+xml" href="/assets/flicksy-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="ambient-stage" aria-hidden="true"></div>
 
-  <header class="site-header" role="banner">
-    <div class="header-inner">
-      <a href="#discover" class="brand" data-nav="discover" aria-label="FLICKSY home">
-        <img src="/assets/flicksy-mark.svg" alt="" width="30" height="30" class="brand-mark">
-        <span class="brand-name">FLICKSY</span>
+  <!-- Minimalist Floating Top Navigation -->
+  <header class="site-header" id="site-header" role="banner">
+    <div class="header-inner content-wrap">
+      <a href="#discover" class="brand" data-nav="discover" aria-label="flicksy home">
+        <img src="/assets/flicksy-mark.svg" alt="" width="28" height="28" class="brand-mark">
+        <span class="brand-name">flicksy<span class="brand-dot">.</span></span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary navigation">
@@ -33,23 +34,24 @@
         <button type="button" class="nav-link" data-section-jump="genres">
           Genres
         </button>
-        <button type="button" class="nav-link" data-view-target="list">
-          My Watchlist
-          <span class="nav-badge" id="my-list-count" aria-label="saved items">0</span>
-        </button>
-        <button type="button" class="nav-link nav-link-ai" data-view-target="ai">
-          AI Recommendations
+        <button type="button" class="nav-link" data-view-target="ai">
+          For your mood
         </button>
       </nav>
 
       <div class="header-right">
-        <button type="button" id="header-search-trigger" class="search-trigger" aria-label="Search movies and TV shows (Ctrl + K)">
+        <button type="button" class="watchlist-pill" data-view-target="list" aria-label="Open My List">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span>My List</span>
+          <span class="nav-badge" id="my-list-count" aria-label="saved items">0</span>
+        </button>
+        <button type="button" id="header-search-trigger" class="header-search-btn" aria-label="Search movies and TV shows (Ctrl + K)" title="Search (Ctrl + K)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/>
             <path d="M20 20L16.2 16.2"/>
           </svg>
-          <span class="search-trigger-text">Search titles…</span>
-          <kbd class="kbd-hint" aria-hidden="true">Ctrl + K</kbd>
         </button>
       </div>
     </div>
@@ -58,73 +60,118 @@
   <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <main id="main-content" class="main-shell" tabindex="-1">
-    <div id="service-banner" class="service-banner" hidden role="status"></div>
+    <div id="service-banner" class="service-banner content-wrap" hidden role="status"></div>
 
     <!-- ================================================================
-         VIEW: DISCOVER (HOMEPAGE)
+         VIEW: DISCOVER (FULL-BLEED CINEMATIC HOMEPAGE)
          ================================================================ -->
     <section id="view-discover" class="view-section is-active" aria-labelledby="hero-featured-title">
-      <!-- Dramatic Cinematic Hero -->
+      <!-- Edge-to-Edge Dramatic Hero Stage -->
       <div class="hero-stage" id="hero-stage">
         <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
         <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="hero-layout">
-          <div class="hero-content">
-            <div class="hero-meta-row" id="hero-meta-row">
-              <span class="hero-pill">Featured Selection</span>
-              <span class="hero-meta-text" id="hero-meta-text">Loading TMDB showcase…</span>
+        <div class="hero-inner content-wrap">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-kicker-row">
+                <span class="hero-rule" aria-hidden="true"></span>
+                <span class="hero-kicker">YOUR NEXT FAVORITE FILM</span>
+              </div>
+
+              <h1 id="hero-featured-title" class="hero-headline">
+                Some nights call<br>
+                for a <em class="hero-headline-accent">great story.</em>
+              </h1>
+
+              <p class="hero-subtitle">
+                Find the one that stays with you.<br>
+                Discover a little movie magic.
+              </p>
+
+              <div class="hero-cta-row">
+                <button type="button" id="hero-explore-movies-btn" class="btn-hero-violet">
+                  <span>Explore movies</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button type="button" id="hero-open-ai-btn" class="btn-hero-glass">
+                  <span aria-hidden="true">✦</span>
+                  <span>Pick for my mood</span>
+                </button>
+              </div>
+
+              <div class="hero-proof-row" aria-hidden="true">
+                <div class="proof-dots">
+                  <span class="proof-dot proof-dot-1"></span>
+                  <span class="proof-dot proof-dot-2"></span>
+                  <span class="proof-dot proof-dot-3"></span>
+                </div>
+                <span class="proof-text">Made for movie people</span>
+                <span class="proof-stars">★★★★★</span>
+              </div>
             </div>
 
-            <h1 id="hero-featured-title" class="hero-title">
-              Curated cinema for every mood.
-            </h1>
+            <!-- Floating Bottom-Right "Tonight's Feature" Glass Card -->
+            <aside class="tonight-card" aria-label="Tonight's featured film">
+              <div class="tonight-top">
+                <span class="tonight-kicker">TONIGHT'S FEATURE</span>
+                <div class="tonight-switcher">
+                  <button type="button" id="hero-prev-btn" class="tonight-nav-btn" aria-label="Previous featured film">‹</button>
+                  <button type="button" id="hero-next-btn" class="tonight-nav-btn" aria-label="Next featured film">›</button>
+                </div>
+              </div>
 
-            <p id="hero-featured-overview" class="hero-overview">
-              Explore trending films, genre ateliers, or describe exactly what you feel like watching in the AI Studio.
-            </p>
+              <h2 id="tonight-title" class="tonight-title">Loading showcase…</h2>
+              <p id="hero-meta-text" class="tonight-meta">TMDB Spotlight</p>
+              <p id="hero-featured-overview" class="tonight-overview"></p>
 
-            <div class="hero-cta-row">
-              <button type="button" id="hero-explore-btn" class="btn-primary">
-                Explore Movie
-              </button>
-              <button type="button" id="hero-watchlist-btn" class="btn-secondary" aria-pressed="false">
-                + Add to Watchlist
-              </button>
-              <button type="button" id="hero-open-ai-btn" class="btn-subtle">
-                Open AI Studio
-              </button>
-            </div>
+              <div class="tonight-actions">
+                <button type="button" id="hero-explore-btn" class="tonight-link-btn">
+                  <span>Discover film</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button type="button" id="hero-watchlist-btn" class="tonight-save-btn" aria-pressed="false" aria-label="Save featured title to watchlist">
+                  + Save
+                </button>
+              </div>
+
+              <div class="hero-dots" id="hero-dots" aria-label="Featured title switcher"></div>
+            </aside>
           </div>
 
-          <div class="hero-controls-bar">
-            <div class="hero-dots" id="hero-dots" aria-label="Featured title switcher"></div>
-            <div class="hero-arrows">
-              <button type="button" id="hero-prev-btn" class="icon-circle-btn" aria-label="Previous featured movie">‹</button>
-              <button type="button" id="hero-next-btn" class="icon-circle-btn" aria-label="Next featured movie">›</button>
-            </div>
-          </div>
+          <a href="#discover-search-dock" class="scroll-cue" id="scroll-cue-btn">
+            <span>SCROLL TO EXPLORE</span>
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
 
-      <!-- Compact AI Studio Strip -->
-      <form id="hero-mood-form" class="ai-strip" aria-label="Quick AI mood prompt">
-        <div class="ai-strip-label">
-          <span class="studio-dot" aria-hidden="true"></span>
-          <span>AI Studio</span>
-        </div>
-        <label for="hero-mood-input" class="sr-only">Describe a mood or ask for movie recommendations</label>
-        <input
-          id="hero-mood-input"
-          type="text"
-          maxlength="500"
-          placeholder="Ask AI Studio: “Recommend five mind-bending psychological thrillers with unexpected endings”…"
-        >
-        <button type="submit" class="btn-primary btn-sm">Ask AI</button>
-      </form>
+      <!-- Centered Command Search & AI Quick Dock -->
+      <div id="discover-search-dock" class="command-dock-wrap content-wrap">
+        <form id="hero-command-form" class="command-dock" role="search" aria-label="Quick search movies, genres, or moods">
+          <svg class="command-dock-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+          <label for="hero-mood-input" class="sr-only">Search movies, genres, or describe a mood</label>
+          <input
+            id="hero-mood-input"
+            type="text"
+            maxlength="500"
+            placeholder="Search movies, genres, moods…"
+            autocomplete="off"
+          >
+          <div class="command-dock-actions">
+            <button type="button" id="dock-ai-btn" class="dock-ai-chip" title="Send prompt to AI Mood Studio">
+              <span>✦ AI Mood</span>
+            </button>
+            <kbd class="kbd-hint" aria-hidden="true">Ctrl + K</kbd>
+          </div>
+        </form>
+      </div>
 
       <!-- Trending Now Carousel -->
-      <section id="section-trending" class="editorial-section" aria-labelledby="trending-heading">
+      <section id="section-trending" class="editorial-section content-wrap" aria-labelledby="trending-heading">
         <div class="section-header">
           <div>
             <p class="section-kicker">Now In Focus</p>
@@ -140,7 +187,7 @@
       </section>
 
       <!-- Popular Movies Grid + Shelf Switcher -->
-      <section id="section-popular-movies" class="editorial-section" aria-labelledby="popular-heading">
+      <section id="section-popular-movies" class="editorial-section content-wrap" aria-labelledby="popular-heading">
         <div class="section-header">
           <div>
             <p class="section-kicker">Catalog Highlights</p>
@@ -157,12 +204,12 @@
       </section>
 
       <!-- Genre Exploration Atelier -->
-      <section id="section-genres" class="editorial-section genre-atelier" aria-labelledby="genres-heading">
+      <section id="section-genres" class="editorial-section content-wrap genre-atelier" aria-labelledby="genres-heading">
         <div class="section-header">
           <div>
             <p class="section-kicker">Explore By Atmosphere</p>
             <h2 id="genres-heading" class="section-title">Genre Exploration</h2>
-            <p class="section-caption">Select a genre card to curate matching TMDB titles, or refine with era, rating, and runtime.</p>
+            <p class="section-caption">Select a genre tile to curate matching TMDB titles, or refine with era, score, and runtime.</p>
           </div>
           <button type="button" id="clear-filters-btn" class="btn-secondary btn-sm" hidden>Clear filters</button>
         </div>
@@ -258,14 +305,14 @@
     </section>
 
     <!-- ================================================================
-         VIEW: AI MOVIE RECOMMENDATION STUDIO
+         VIEW: FOR YOUR MOOD (AI RECOMMENDATION STUDIO)
          ================================================================ -->
-    <section id="view-ai" class="view-section" aria-labelledby="ai-heading" hidden>
+    <section id="view-ai" class="view-section subpage-shell content-wrap" aria-labelledby="ai-heading" hidden>
       <div class="studio-hero">
         <div class="studio-glow" aria-hidden="true"></div>
         <div class="page-head">
           <div>
-            <p class="section-kicker">Flicksy AI Studio</p>
+            <p class="section-kicker">For Your Mood</p>
             <h1 id="ai-heading" class="page-title">AI Recommendation Studio</h1>
             <p class="section-caption">
               Choose a mood or describe your ideal watch in natural language. Flicksy translates your intent into verified TMDB discoveries with transparent explanations.
@@ -338,18 +385,18 @@
     <!-- ================================================================
          VIEW: MY WATCHLIST
          ================================================================ -->
-    <section id="view-list" class="view-section" aria-labelledby="list-heading" hidden>
+    <section id="view-list" class="view-section subpage-shell content-wrap" aria-labelledby="list-heading" hidden>
       <div class="page-head">
         <div>
           <p class="section-kicker">Personal Archive</p>
-          <h1 id="list-heading" class="page-title">My Watchlist</h1>
+          <h1 id="list-heading" class="page-title">My List</h1>
           <p class="section-caption">
             Saved privately in your browser. Viewable even when offline or during TMDB outages.
           </p>
         </div>
         <div class="list-head-actions">
           <button type="button" id="reset-reactions-btn" class="btn-secondary btn-sm">Reset reactions</button>
-          <button type="button" id="clear-list-btn" class="btn-secondary btn-sm btn-danger-subtle">Clear watchlist</button>
+          <button type="button" id="clear-list-btn" class="btn-secondary btn-sm btn-danger-subtle">Clear list</button>
         </div>
       </div>
 
@@ -386,7 +433,7 @@
     <!-- ================================================================
          VIEW: SEARCH EXPERIENCE
          ================================================================ -->
-    <section id="view-search" class="view-section" aria-labelledby="search-heading" hidden>
+    <section id="view-search" class="view-section subpage-shell content-wrap" aria-labelledby="search-heading" hidden>
       <div class="page-head">
         <div>
           <p class="section-kicker">Catalog Search</p>
@@ -405,7 +452,7 @@
           <input
             id="page-search-input"
             type="search"
-            placeholder="Search by title, e.g. Arrival, Blade Runner, Severance…"
+            placeholder="Search by title, e.g. Dune, Inception, Knives Out, Severance…"
             maxlength="120"
             autocomplete="off"
           >
@@ -432,8 +479,8 @@
     <button type="button" class="mobile-nav-btn is-active" data-view-target="discover" aria-current="page">Discover</button>
     <button type="button" class="mobile-nav-btn" data-section-jump="popular-movies">Movies</button>
     <button type="button" class="mobile-nav-btn" data-section-jump="genres">Genres</button>
-    <button type="button" class="mobile-nav-btn" data-view-target="list">Watchlist</button>
-    <button type="button" class="mobile-nav-btn" data-view-target="ai">AI Studio</button>
+    <button type="button" class="mobile-nav-btn" data-view-target="ai">Mood</button>
+    <button type="button" class="mobile-nav-btn" data-view-target="list">My List</button>
   </nav>
 
   <!-- Title Details Dialog -->
@@ -449,10 +496,10 @@
   <div id="toast-region" class="toast-region" aria-live="polite"></div>
 
   <footer class="site-footer" role="contentinfo">
-    <div class="footer-inner">
+    <div class="footer-inner content-wrap">
       <div class="footer-brand">
         <img src="/assets/flicksy-mark.svg" alt="" width="22" height="22">
-        <span>FLICKSY — Cinematic movie discovery &amp; AI studio.</span>
+        <span>flicksy. — Cinematic movie discovery &amp; AI studio.</span>
       </div>
       <div class="tmdb-attribution">
         <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">

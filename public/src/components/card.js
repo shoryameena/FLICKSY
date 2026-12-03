@@ -24,9 +24,10 @@ export function createMediaCard(item, imageConfig, options = {}) {
   const title = item.title || item.titleSnapshot || 'Untitled';
   const year = item.year || (item.releaseDate ? String(item.releaseDate).slice(0, 4) : null);
   const mediaLabel = item.mediaType === 'tv' ? 'TV' : 'Movie';
-  const ratingLabel = item.voteAverage !== null && item.voteAverage !== undefined
-    ? `★ ${Number(item.voteAverage).toFixed(1)}`
-    : null;
+  const ratingLabel =
+    item.voteAverage !== null && item.voteAverage !== undefined && Number(item.voteAverage) > 0
+      ? `★ ${Number(item.voteAverage).toFixed(1)}`
+      : null;
 
   let saved = isItemSaved(item.key, library);
   let reaction = getItemReaction(item.key, library);

@@ -1,6 +1,8 @@
 # Dependencies & build
 node_modules/
 .vercel/
+.agents/
+.taste-skill/
 
 # Secrets & environment files
 .env
