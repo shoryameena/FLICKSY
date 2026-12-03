@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flicksy — A cinematic, AI-powered movie and series discovery studio grounded in TMDB.">
+  <meta name="theme-color" content="#07070b">
+  <title>FLICKSY — Cinematic Movie Discovery &amp; AI Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/flicksy-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient-stage" aria-hidden="true"></div>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#discover" class="brand" data-nav="discover" aria-label="FLICKSY home">
+        <img src="/assets/flicksy-mark.svg" alt="" width="30" height="30" class="brand-mark">
+        <span class="brand-name">FLICKSY</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link is-active" data-view-target="discover" aria-current="page">
+          Discover
+        </button>
+        <button type="button" class="nav-link" data-section-jump="popular-movies">
+          Movies
+        </button>
+        <button type="button" class="nav-link" data-section-jump="genres">
+          Genres
+        </button>
+        <button type="button" class="nav-link" data-view-target="list">
+          My Watchlist
+          <span class="nav-badge" id="my-list-count" aria-label="saved items">0</span>
+        </button>
+        <button type="button" class="nav-link nav-link-ai" data-view-target="ai">
+          AI Recommendations
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" id="header-search-trigger" class="search-trigger" aria-label="Search movies and TV shows (Ctrl + K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+          <span class="search-trigger-text">Search titles…</span>
+          <kbd class="kbd-hint" aria-hidden="true">Ctrl + K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="main-shell" tabindex="-1">
+    <div id="service-banner" class="service-banner" hidden role="status"></div>
+
+    <!-- ================================================================
+         VIEW: DISCOVER (HOMEPAGE)
+         ================================================================ -->
+    <section id="view-discover" class="view-section is-active" aria-labelledby="hero-featured-title">
+      <!-- Dramatic Cinematic Hero -->
+      <div class="hero-stage" id="hero-stage">
+        <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="hero-meta-row" id="hero-meta-row">
+              <span class="hero-pill">Featured Selection</span>
+              <span class="hero-meta-text" id="hero-meta-text">Loading TMDB showcase…</span>
+            </div>
+
+            <h1 id="hero-featured-title" class="hero-title">
+              Curated cinema for every mood.
+            </h1>
+
+            <p id="hero-featured-overview" class="hero-overview">
+              Explore trending films, genre ateliers, or describe exactly what you feel like watching in the AI Studio.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" id="hero-explore-btn" class="btn-primary">
+                Explore Movie
+              </button>
+              <button type="button" id="hero-watchlist-btn" class="btn-secondary" aria-pressed="false">
+                + Add to Watchlist
+              </button>
+              <button type="button" id="hero-open-ai-btn" class="btn-subtle">
+                Open AI Studio
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-controls-bar">
+            <div class="hero-dots" id="hero-dots" aria-label="Featured title switcher"></div>
+            <div class="hero-arrows">
+              <button type="button" id="hero-prev-btn" class="icon-circle-btn" aria-label="Previous featured movie">‹</button>
+              <button type="button" id="hero-next-btn" class="icon-circle-btn" aria-label="Next featured movie">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact AI Studio Strip -->
+      <form id="hero-mood-form" class="ai-strip" aria-label="Quick AI mood prompt">
+        <div class="ai-strip-label">
+          <span class="studio-dot" aria-hidden="true"></span>
+          <span>AI Studio</span>
+        </div>
+        <label for="hero-mood-input" class="sr-only">Describe a mood or ask for movie recommendations</label>
+        <input
+          id="hero-mood-input"
+          type="text"
+          maxlength="500"
+          placeholder="Ask AI Studio: “Recommend five mind-bending psychological thrillers with unexpected endings”…"
+        >
+        <button type="submit" class="btn-primary btn-sm">Ask AI</button>
+      </form>
+
+      <!-- Trending Now Carousel -->
+      <section id="section-trending" class="editorial-section" aria-labelledby="trending-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Now In Focus</p>
+            <h2 id="trending-heading" class="section-title">Trending Cinema &amp; Series</h2>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" id="trending-prev-btn" class="icon-circle-btn" aria-label="Scroll trending left">‹</button>
+            <button type="button" id="trending-next-btn" class="icon-circle-btn" aria-label="Scroll trending right">›</button>
+          </div>
+        </div>
+        <div id="trending-status"></div>
+        <div id="trending-rail" class="trending-rail" tabindex="0" role="region" aria-label="Trending carousel"></div>
+      </section>
+
+      <!-- Popular Movies Grid + Shelf Switcher -->
+      <section id="section-popular-movies" class="editorial-section" aria-labelledby="popular-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Catalog Highlights</p>
+            <h2 id="popular-heading" class="section-title">Popular Movies</h2>
+          </div>
+          <div class="segmented" role="group" aria-label="Catalog shelf view">
+            <button type="button" class="seg-btn is-active" data-catalog-tab="popular-movie">Popular Movies</button>
+            <button type="button" class="seg-btn" data-catalog-tab="top-rated-movie">Top Rated</button>
+            <button type="button" class="seg-btn" data-catalog-tab="now-playing-movie">Now Playing</button>
+            <button type="button" class="seg-btn" data-catalog-tab="popular-tv">Popular Series</button>
+          </div>
+        </div>
+        <div id="popular-movies-region"></div>
+      </section>
+
+      <!-- Genre Exploration Atelier -->
+      <section id="section-genres" class="editorial-section genre-atelier" aria-labelledby="genres-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Explore By Atmosphere</p>
+            <h2 id="genres-heading" class="section-title">Genre Exploration</h2>
+            <p class="section-caption">Select a genre card to curate matching TMDB titles, or refine with era, rating, and runtime.</p>
+          </div>
+          <button type="button" id="clear-filters-btn" class="btn-secondary btn-sm" hidden>Clear filters</button>
+        </div>
+
+        <div id="genre-cards-grid" class="genre-cards-grid" role="group" aria-label="Explore genres"></div>
+
+        <form id="discover-filter-form" class="filter-bar">
+          <div class="field">
+            <label for="filter-media">Format</label>
+            <select id="filter-media" name="media">
+              <option value="movie">Movies</option>
+              <option value="tv">TV Series</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-genre">Genre</label>
+            <select id="filter-genre" name="genre">
+              <option value="">All genres</option>
+              <option value="action">Action</option>
+              <option value="adventure">Adventure</option>
+              <option value="sci-fi">Sci-Fi</option>
+              <option value="thriller">Thriller</option>
+              <option value="horror">Horror</option>
+              <option value="romance">Romance</option>
+              <option value="comedy">Comedy</option>
+              <option value="drama">Drama</option>
+              <option value="fantasy">Fantasy</option>
+              <option value="mystery">Mystery</option>
+              <option value="animation">Animation</option>
+              <option value="crime">Crime</option>
+              <option value="documentary">Documentary</option>
+              <option value="musical">Musical</option>
+              <option value="family">Family</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-era">Era</label>
+            <select id="filter-era" name="era">
+              <option value="">Any era</option>
+              <option value="2020-2026">2020s</option>
+              <option value="2010-2019">2010s</option>
+              <option value="2000-2009">2000s</option>
+              <option value="1990-1999">1990s</option>
+              <option value="1970-1989">1970s–80s</option>
+              <option value="1900-1969">Classic (pre-1970)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-language">Language</label>
+            <select id="filter-language" name="language">
+              <option value="">Any language</option>
+              <option value="en">English</option>
+              <option value="ko">Korean</option>
+              <option value="ja">Japanese</option>
+              <option value="fr">French</option>
+              <option value="es">Spanish</option>
+              <option value="hi">Hindi</option>
+              <option value="de">German</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-rating">Min Score</label>
+            <select id="filter-rating" name="minRating">
+              <option value="">Any</option>
+              <option value="6">6.0+</option>
+              <option value="7">7.0+</option>
+              <option value="7.5">7.5+</option>
+              <option value="8">8.0+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-runtime">Runtime</label>
+            <select id="filter-runtime" name="runtimeMax">
+              <option value="">Any length</option>
+              <option value="90">Under 90 min</option>
+              <option value="120">Under 2 hours</option>
+              <option value="150">Under 2.5 hours</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-sort">Sort</label>
+            <select id="filter-sort" name="sort">
+              <option value="popular">Popular</option>
+              <option value="top_rated">Top Rated</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </form>
+
+        <div id="active-filter-chips" class="active-chips" aria-label="Active filters"></div>
+        <div id="filtered-results-region" class="filtered-results-region" hidden></div>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         VIEW: AI MOVIE RECOMMENDATION STUDIO
+         ================================================================ -->
+    <section id="view-ai" class="view-section" aria-labelledby="ai-heading" hidden>
+      <div class="studio-hero">
+        <div class="studio-glow" aria-hidden="true"></div>
+        <div class="page-head">
+          <div>
+            <p class="section-kicker">Flicksy AI Studio</p>
+            <h1 id="ai-heading" class="page-title">AI Recommendation Studio</h1>
+            <p class="section-caption">
+              Choose a mood or describe your ideal watch in natural language. Flicksy translates your intent into verified TMDB discoveries with transparent explanations.
+            </p>
+          </div>
+          <span id="ai-engine-badge" class="engine-badge">Groq AI + TMDB Grounded</span>
+        </div>
+
+        <form id="ai-prompt-form" class="ai-studio-panel">
+          <div class="mood-selector-block">
+            <span class="field-label-inline">Select a mood</span>
+            <div class="mood-pills" id="ai-mood-pills" role="group" aria-label="Mood presets">
+              <button type="button" class="mood-pill" data-mood="Happy" data-mood-prompt="Uplifting, feel-good comedy or heartwarming story that leaves me smiling">Happy</button>
+              <button type="button" class="mood-pill" data-mood="Sad" data-mood-prompt="Deeply emotional, poignant drama with powerful performances and catharsis">Sad</button>
+              <button type="button" class="mood-pill" data-mood="Romantic" data-mood-prompt="Intimate, atmospheric romance with genuine chemistry and gorgeous cinematography">Romantic</button>
+              <button type="button" class="mood-pill" data-mood="Scary" data-mood-prompt="Chilling, smart psychological horror or atmospheric suspense rated above 6.8">Scary</button>
+              <button type="button" class="mood-pill" data-mood="Adventurous" data-mood-prompt="Sweeping, high-stakes adventure or sci-fi journey with rich worldbuilding">Adventurous</button>
+              <button type="button" class="mood-pill" data-mood="Relaxed" data-mood-prompt="Gentle, low-stress slice-of-life or cozy mystery under two hours">Relaxed</button>
+            </div>
+          </div>
+
+          <div class="composer-top">
+            <label for="ai-prompt-input" class="composer-label">Your prompt</label>
+            <span id="ai-char-count" class="char-count">0 / 500</span>
+          </div>
+
+          <textarea
+            id="ai-prompt-input"
+            rows="3"
+            maxlength="500"
+            placeholder="Recommend five mind-bending psychological thrillers with unexpected endings."
+          ></textarea>
+
+          <div class="composer-samples" aria-label="Example prompts">
+            <button type="button" class="sample-link" data-ai-sample="Recommend five mind-bending psychological thrillers with unexpected endings.">
+              Mind-bending thrillers with twists
+            </button>
+            <button type="button" class="sample-link" data-ai-sample="A clever, uplifting mystery under two hours for a rainy night, preferably from the 2010s.">
+              Rainy-night 2010s mystery &lt; 2h
+            </button>
+            <button type="button" class="sample-link" data-ai-sample="Tense Korean thriller movie from the 2000s or later, rated above 7.5">
+              High-rated Korean thriller
+            </button>
+            <button type="button" class="sample-link" data-ai-sample="Cozy, funny sci-fi or fantasy TV series without heavy horror">
+              Cozy sci-fi series
+            </button>
+          </div>
+
+          <div class="composer-controls">
+            <label class="toggle-check">
+              <input type="checkbox" id="ai-use-preferences">
+              <span>Blend in my browser likes &amp; watchlist taste</span>
+            </label>
+            <div class="composer-actions">
+              <button type="button" id="ai-fallback-browse-btn" class="btn-secondary btn-sm">Manual Filters</button>
+              <button type="submit" id="ai-submit-btn" class="btn-primary">Generate Picks</button>
+            </div>
+          </div>
+
+          <p class="privacy-note">
+            Every recommendation comes directly from verified TMDB catalog entries—never hallucinated titles. Prompts are never stored or logged.
+          </p>
+        </form>
+      </div>
+
+      <div id="ai-criteria-panel" class="criteria-panel" hidden></div>
+      <div id="ai-results-region" class="results-region"></div>
+    </section>
+
+    <!-- ================================================================
+         VIEW: MY WATCHLIST
+         ================================================================ -->
+    <section id="view-list" class="view-section" aria-labelledby="list-heading" hidden>
+      <div class="page-head">
+        <div>
+          <p class="section-kicker">Personal Archive</p>
+          <h1 id="list-heading" class="page-title">My Watchlist</h1>
+          <p class="section-caption">
+            Saved privately in your browser. Viewable even when offline or during TMDB outages.
+          </p>
+        </div>
+        <div class="list-head-actions">
+          <button type="button" id="reset-reactions-btn" class="btn-secondary btn-sm">Reset reactions</button>
+          <button type="button" id="clear-list-btn" class="btn-secondary btn-sm btn-danger-subtle">Clear watchlist</button>
+        </div>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="segmented" role="group" aria-label="Filter watchlist by format">
+          <button type="button" class="seg-btn is-active" data-list-media="all">All</button>
+          <button type="button" class="seg-btn" data-list-media="movie">Movies</button>
+          <button type="button" class="seg-btn" data-list-media="tv">TV Series</button>
+        </div>
+        <div class="field field-inline">
+          <label for="list-sort">Sort by</label>
+          <select id="list-sort">
+            <option value="savedAt">Recently added</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="releaseDate">Release date</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="list-grid-region" class="results-region"></div>
+
+      <section id="taste-shelf-section" class="taste-shelf" aria-labelledby="taste-shelf-heading" hidden>
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Based On Your Reactions</p>
+            <h2 id="taste-shelf-heading" class="section-title">Curated for Your Taste</h2>
+            <p id="taste-shelf-reason" class="section-caption"></p>
+          </div>
+        </div>
+        <div id="taste-shelf-grid" class="poster-grid"></div>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         VIEW: SEARCH EXPERIENCE
+         ================================================================ -->
+    <section id="view-search" class="view-section" aria-labelledby="search-heading" hidden>
+      <div class="page-head">
+        <div>
+          <p class="section-kicker">Catalog Search</p>
+          <h1 id="search-heading" class="page-title">Find Anything</h1>
+          <p class="section-caption">Instant lookup across TMDB films and series. Press <kbd class="kbd-hint">Ctrl + K</kbd> anytime to jump here.</p>
+        </div>
+      </div>
+
+      <form id="page-search-form" class="search-workbench" role="search">
+        <div class="search-input-shell">
+          <svg class="search-leading-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+          <label for="page-search-input" class="sr-only">Search movies or TV series</label>
+          <input
+            id="page-search-input"
+            type="search"
+            placeholder="Search by title, e.g. Arrival, Blade Runner, Severance…"
+            maxlength="120"
+            autocomplete="off"
+          >
+          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search" hidden>×</button>
+          <kbd class="kbd-hint search-kbd" aria-hidden="true">Ctrl + K</kbd>
+        </div>
+
+        <div class="search-toolbar-row">
+          <div class="segmented" role="group" aria-label="Search format">
+            <button type="button" class="seg-btn is-active" data-search-media="multi">All</button>
+            <button type="button" class="seg-btn" data-search-media="movie">Movies</button>
+            <button type="button" class="seg-btn" data-search-media="tv">TV Series</button>
+          </div>
+          <button type="submit" class="btn-primary btn-sm">Search</button>
+        </div>
+      </form>
+
+      <div id="search-results-region" class="results-region"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn is-active" data-view-target="discover" aria-current="page">Discover</button>
+    <button type="button" class="mobile-nav-btn" data-section-jump="popular-movies">Movies</button>
+    <button type="button" class="mobile-nav-btn" data-section-jump="genres">Genres</button>
+    <button type="button" class="mobile-nav-btn" data-view-target="list">Watchlist</button>
+    <button type="button" class="mobile-nav-btn" data-view-target="ai">AI Studio</button>
+  </nav>
+
+  <!-- Title Details Dialog -->
+  <dialog id="details-dialog" class="details-dialog" aria-labelledby="details-title">
+    <div class="details-surface" id="details-surface">
+      <button type="button" id="details-close-btn" class="dialog-close" aria-label="Close details">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <div id="details-body" class="details-body"></div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/flicksy-mark.svg" alt="" width="22" height="22">
+        <span>FLICKSY — Cinematic movie discovery &amp; AI studio.</span>
+      </div>
+      <div class="tmdb-attribution">
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">
+          <img src="/assets/tmdb-logo.svg" alt="TMDB logo" class="tmdb-logo" width="92" height="14">
+        </a>
+        <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

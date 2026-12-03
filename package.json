@@ -1,0 +1,15 @@
+{
+  "name": "flicksy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flicksy — AI-assisted mood and filter discovery for movies and TV series backed by TMDB.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node server/dev.js",
+    "test": "node --test tests/unit tests/integration",
+    "check": "node server/static-check.js"
+  }
+}

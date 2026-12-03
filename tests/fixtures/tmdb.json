@@ -1,0 +1,127 @@
+{
+  "configuration": {
+    "images": {
+      "secure_base_url": "https://image.tmdb.org/t/p/",
+      "poster_sizes": ["w185", "w342", "w500", "w780", "original"],
+      "backdrop_sizes": ["w300", "w780", "w1280", "original"]
+    }
+  },
+  "discoverMovies": {
+    "page": 1,
+    "total_pages": 2,
+    "total_results": 3,
+    "results": [
+      {
+        "id": 546554,
+        "title": "Knives Out",
+        "original_title": "Knives Out",
+        "overview": "A clever detective investigates a wealthy patriarch's mysterious death in a witty, uplifting twist.",
+        "poster_path": "/pThyQovXQrw2m0s9x82twj48Jq4.jpg",
+        "backdrop_path": "/4HWAQu28e2yaWrtupFPGFkdNU7V.jpg",
+        "release_date": "2019-11-27",
+        "genre_ids": [35, 80, 9648],
+        "original_language": "en",
+        "vote_average": 7.85,
+        "vote_count": 12100,
+        "popularity": 74.2
+      },
+      {
+        "id": 27205,
+        "title": "Inception",
+        "original_title": "Inception",
+        "overview": "A thief enters dreams to plant an idea in a mind-bending sci-fi heist.",
+        "poster_path": "/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
+        "backdrop_path": "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg",
+        "release_date": "2010-07-15",
+        "genre_ids": [28, 878, 12],
+        "original_language": "en",
+        "vote_average": 8.37,
+        "vote_count": 36000,
+        "popularity": 95.1
+      },
+      {
+        "id": 999001,
+        "title": "Forbidden Horror Flick",
+        "original_title": "Forbidden Horror Flick",
+        "overview": "A bleak horror nightmare.",
+        "poster_path": null,
+        "backdrop_path": null,
+        "release_date": "2018-10-31",
+        "genre_ids": [27, 9648],
+        "original_language": "en",
+        "vote_average": 6.1,
+        "vote_count": 210,
+        "popularity": 12.0
+      }
+    ]
+  },
+  "searchMulti": {
+    "page": 1,
+    "total_pages": 1,
+    "total_results": 3,
+    "results": [
+      {
+        "id": 123,
+        "media_type": "movie",
+        "title": "The Lord of the Rings",
+        "release_date": "1978-11-15",
+        "genre_ids": [12, 16, 14],
+        "original_language": "en",
+        "vote_average": 6.6,
+        "vote_count": 900,
+        "popularity": 25.4
+      },
+      {
+        "id": 123,
+        "media_type": "tv",
+        "name": "Same ID Series",
+        "first_air_date": "2020-02-10",
+        "genre_ids": [18, 9648],
+        "original_language": "en",
+        "vote_average": 7.4,
+        "vote_count": 140,
+        "popularity": 18.0
+      },
+      {
+        "id": 888,
+        "media_type": "person",
+        "name": "Some Actor"
+      }
+    ]
+  },
+  "movieDetails": {
+    "id": 546554,
+    "title": "Knives Out",
+    "original_title": "Knives Out",
+    "tagline": "Hell, any of them could have done it.",
+    "overview": "A clever detective investigates a wealthy patriarch's death.",
+    "poster_path": "/pThyQovXQrw2m0s9x82twj48Jq4.jpg",
+    "backdrop_path": "/4HWAQu28e2yaWrtupFPGFkdNU7V.jpg",
+    "release_date": "2019-11-27",
+    "runtime": 130,
+    "status": "Released",
+    "original_language": "en",
+    "vote_average": 7.85,
+    "vote_count": 12100,
+    "popularity": 74.2,
+    "genres": [
+      { "id": 35, "name": "Comedy" },
+      { "id": 80, "name": "Crime" },
+      { "id": 9648, "name": "Mystery" }
+    ],
+    "videos": {
+      "results": [
+        { "site": "YouTube", "type": "Trailer", "official": true, "key": "qGqiHJTsRkQ", "name": "Official Trailer" }
+      ]
+    },
+    "credits": {
+      "cast": [
+        { "name": "Daniel Craig", "character": "Benoit Blanc" },
+        { "name": "Ana de Armas", "character": "Marta Cabrera" }
+      ],
+      "crew": [
+        { "name": "Rian Johnson", "job": "Director" }
+      ]
+    }
+  }
+}
