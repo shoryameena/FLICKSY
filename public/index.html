@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Flicksy — A cinematic, AI-powered movie and series discovery studio grounded in TMDB.">
-  <meta name="theme-color" content="#07070b">
+  <meta name="theme-color" content="#10100f">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
   <title>FLICKSY — Cinematic Movie Discovery &amp; AI Studio</title>
   <link rel="icon" type="image/svg+xml" href="/assets/flicksy-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,14 +93,11 @@
               <button type="button" id="hero-watchlist-btn" class="btn-secondary" aria-pressed="false">
                 + Add to Watchlist
               </button>
-              <button type="button" id="hero-open-ai-btn" class="btn-subtle">
-                Open AI Studio
-              </button>
             </div>
           </div>
 
           <div class="hero-controls-bar">
-            <div class="hero-dots" id="hero-dots" aria-label="Featured title switcher"></div>
+            <div class="hero-dots" id="hero-dots" role="group" aria-label="Featured title switcher"></div>
             <div class="hero-arrows">
               <button type="button" id="hero-prev-btn" class="icon-circle-btn" aria-label="Previous featured movie">‹</button>
               <button type="button" id="hero-next-btn" class="icon-circle-btn" aria-label="Next featured movie">›</button>

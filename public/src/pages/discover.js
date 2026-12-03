@@ -43,7 +43,6 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
   const heroOverview = document.getElementById('hero-featured-overview');
   const heroExploreBtn = document.getElementById('hero-explore-btn');
   const heroWatchlistBtn = document.getElementById('hero-watchlist-btn');
-  const heroOpenAiBtn = document.getElementById('hero-open-ai-btn');
   const heroDots = document.getElementById('hero-dots');
   const heroPrevBtn = document.getElementById('hero-prev-btn');
   const heroNextBtn = document.getElementById('hero-next-btn');
@@ -73,7 +72,6 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
   let imageConfig = null;
   let heroItems = [];
   let heroIndex = 0;
-  let heroTimer = null;
 
   let activeCatalogTab = 'popular-movie';
   let catalogAbort = null;
@@ -122,19 +120,11 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
     }
   }
 
-  function startHeroAutoplay() {
-    clearInterval(heroTimer);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (heroItems.length <= 1) return;
-    heroTimer = setInterval(() => {
-      renderHeroSlide(heroIndex + 1);
-    }, 8500);
-  }
-
   function setupHero(items) {
     heroItems = items.filter((it) => it.backdropPath).slice(0, 5);
     if (heroItems.length === 0) heroItems = items.slice(0, 5);
     clearNode(heroDots);
+    document.getElementById('hero-stage')?.classList.add('is-ready');
 
     heroItems.forEach((item, idx) => {
       heroDots.appendChild(
@@ -144,14 +134,12 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
           'aria-label': `Show featured title ${idx + 1}: ${item.title}`,
           onClick: () => {
             renderHeroSlide(idx);
-            startHeroAutoplay();
           },
         })
       );
     });
 
     renderHeroSlide(0);
-    startHeroAutoplay();
   }
 
   heroExploreBtn.addEventListener('click', (evt) => {
@@ -168,16 +156,12 @@ export function initDiscoverPage({ onOpenDetails, onNavigateToAi, onLibraryChang
     onLibraryChanged(res.library);
   });
 
-  heroOpenAiBtn.addEventListener('click', () => onNavigateToAi(''));
-
   heroPrevBtn.addEventListener('click', () => {
     renderHeroSlide(heroIndex - 1);
-    startHeroAutoplay();
   });
 
   heroNextBtn.addEventListener('click', () => {
     renderHeroSlide(heroIndex + 1);
-    startHeroAutoplay();
   });
 
   heroForm.addEventListener('submit', (evt) => {
